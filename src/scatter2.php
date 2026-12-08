@@ -37,16 +37,6 @@ include('config/common.php')
                 Mehrere Datenreihen als Scatter-Plot. Das Datenformat ist
                 "Name\tx-Wert\ty-Wert\n", Im Moment sind noch keine
                 statistischen Berechnungen hinterlegt.
-                <br>
-                Beispiel:
-                <br>
-                hitzestabil;      6.3;300<br>
-                nicht-hitzestabil;6.2;300<br>
-                hitzestabil;      6.3;300<br>
-                hitzestabil;      6.7;300<br>
-                hitzestabil;      6.6;300<br>
-                nicht-hitzestabil;6.1;300<br>
-                nicht-hitzestabil;6.3;300<br>
             </div>
             <div class="row">
                 <div class="col-md-1"></div>
@@ -54,6 +44,10 @@ include('config/common.php')
                     <div class="input-group mb-3">
                         <?php inputGroup("input-title", "text", "Titel"); ?>
                         <?php inputGroup("input-subtitle", "text", "Untertitel"); ?>
+                    </div>
+                    <div class="input-group mb-3">
+                        <?php inputGroup("input-xTitle", "text", "x-Achse"); ?>
+                        <?php inputGroup("input-yTitle", "text", "y-Achse"); ?>
                     </div>
                     <div class="input-group mb-3">
                         <span class="input-group-text" id="input-width">Width</span>
@@ -78,14 +72,27 @@ include('config/common.php')
         </div>
         <?php plotlyDiagExport(); ?>
         </div>
+        <div class="row">
+            <div class="col-md-1"></div>
+            <div class="col-md-8">
+                <h4>Beispiel-Daten</h4>
+                hitzestabil;      6.3;270<br>
+                nicht-hitzestabil;6.2;300<br>
+                hitzestabil;      6.3;290<br>
+                hitzestabil;      6.7;300<br>
+                hitzestabil;      6.6;295<br>
+                nicht-hitzestabil;6.1;270<br>
+                nicht-hitzestabil;6.3;285<br>
+            </div>
     </body>
     <script>
      function makeDiag(){
          let sampleData = readKeyPairs(document.getElementById('tdata').value);
-         let title  = document.getElementById( 'title').value;
-         let xtitle = document.getElementById('xtitle').value;
-         let ytitle = document.getElementById('ytitle').value;
-
+         /*
+            let title  = document.getElementById( 'title').value;
+            let xtitle = document.getElementById('xtitle').value;
+            let ytitle = document.getElementById('ytitle').value;
+          */
          let plData = [];
          sampleData.forEach(function(item){
              let ss = {
@@ -100,19 +107,19 @@ include('config/common.php')
              );
          });
          let layout = {
-             title: {text: myTitle, subtitle: {text: mySubTitle}},
+             title: {text: document.getElementById('input-title').value, subtitle: {text: document.getElementById('input-subtitle').value}},
              xaxis: {
-                 title: {text: document.getElementById('xTitle').value},
+                 title: {text: document.getElementById('input-xTitle').value},
                  zeroline: false,
              },
              yaxis: {
-                 title: {text: document.getElementById('yTitle').value},
+                 title: {text: document.getElementById('input-yTitle').value},
                  zeroline: false,
              },
          };
          Plotly.newPlot('plotlyDiagram', plData,layout,  {editable: true, responsive: true},);
-         }
+     }
 
-         <?php resizeHandler(); ?>
+     <?php resizeHandler(); ?>
     </script>
 </html>
